@@ -1,0 +1,17 @@
+# Dependências (não usamos npm neste projeto, mas evitamos subir por engano)
+node_modules/
+
+# Variáveis de ambiente e chaves secretas
+.env
+.env.*
+!.env.example
+
+# Sistema operacional e editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Logs e temporários
+*.log
+_check/

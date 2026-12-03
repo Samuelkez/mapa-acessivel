@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-tema="claro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Mapa colaborativo que registra barreiras e pontos de acessibilidade em Boqueirão do Piauí e região.">
+  <meta name="theme-color" content="#0B3B54">
+  <title>Mapa Colaborativo de Barreiras Acessíveis</title>
+
+  <!-- Bibliotecas hospedadas no próprio projeto: funcionam mesmo com
+       bloqueadores de terceiros (Brave Shields, uBlock) e em redes escolares. -->
+  <link rel="stylesheet" href="vendor/leaflet.css">
+  <!-- Folha de estilo do projeto -->
+  <link rel="stylesheet" href="css/estilo.css">
+
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='48' fill='%230B3B54'/><text y='68' x='50' text-anchor='middle' font-size='54' fill='white'>♿</text></svg>">
+</head>
+<body>
+  <!-- Atalho de teclado: primeiro elemento focável da página -->
+  <a class="pular" href="#conteudo">Pular para o conteúdo principal</a>
+
+  <header class="topo">
+    <div class="topo__interno">
+      <a class="marca" href="#/painel" aria-label="Mapa Colaborativo de Barreiras Acessíveis — ir para o início">
+        <span class="marca__icone" aria-hidden="true">♿</span>
+        <span class="marca__texto">
+          <strong>Mapa Colaborativo</strong>
+          <small>de Barreiras Acessíveis</small>
+        </span>
+      </a>
+
+      <button class="botao-menu" id="botao-menu" aria-expanded="false" aria-controls="menu-principal">
+        <span class="sr-only">Abrir menu</span>
+        <span aria-hidden="true">☰</span>
+      </button>
+
+      <nav class="menu" id="menu-principal" aria-label="Navegação principal">
+        <ul>
+          <li><a href="#/mapa">Mapa</a></li>
+          <li><a href="#/lista">Ocorrências</a></li>
+          <li><a href="#/rota">Rotas</a></li>
+          <li><a href="#/cadastrar">Reportar</a></li>
+        </ul>
+      </nav>
+
+      <div class="topo__acoes">
+        <div class="controle-fonte" role="group" aria-label="Tamanho do texto">
+          <button type="button" id="fonte-menos" aria-label="Diminuir tamanho do texto">A−</button>
+          <button type="button" id="fonte-mais" aria-label="Aumentar tamanho do texto">A+</button>
+        </div>
+        <button type="button" id="botao-tema" class="botao-icone" aria-pressed="false">
+          <span aria-hidden="true">◐</span><span class="sr-only">Alternar tema escuro</span>
+        </button>
+        <a class="botao botao--entrar" id="botao-conta" href="#/entrar">Entrar</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Cada rota do sistema é desenhada dentro deste main -->
+  <main id="conteudo" tabindex="-1">
+    <p class="carregando" role="status">Carregando…</p>
+  </main>
+
+  <footer class="rodape">
+    <p>
+      <strong>Mapa Colaborativo de Barreiras Acessíveis</strong> —
+      Trabalho de Campo Orientado · Curso Técnico em Desenvolvimento de Sistemas ·
+      CETI Prof. Antonio dos Reis e Silva · Boqueirão do Piauí – PI
+    </p>
+    <p class="rodape__creditos">
+      Mapas: <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap</a> ·
+      Tecnologia: Leaflet · Dados: Supabase
+    </p>
+  </footer>
+
+  <!-- Aviso acessível (aria-live) para mensagens rápidas -->
+  <div class="aviso" id="aviso" role="status" aria-live="polite" hidden></div>
+
+  <!-- Bibliotecas locais (não dependem de CDN) -->
+  <script src="vendor/leaflet.js"></script>
+  <script src="vendor/supabase.js"></script>
+
+  <!-- Rede de segurança: se os módulos não carregarem, avisa em vez de
+       deixar a tela eternamente em "Carregando…". -->
+  <script>
+    window.setTimeout(function () {
+      if (window.__APP_OK__) return;
+      var principal = document.getElementById('conteudo');
+      if (!principal) return;
+      principal.innerHTML =
+        '<div class="container container--estreito"><div class="cartao">' +
+        '<h1>O sistema não terminou de carregar</h1>' +
+        '<p>Isso costuma acontecer quando o navegador bloqueia os arquivos de script ' +
+        'do próprio site.</p>' +
+        '<p><strong>Como resolver no Brave:</strong> clique no ícone do leão (Shields) ' +
+        'ao lado do endereço e escolha <em>Desligar para este site</em>; depois recarregue ' +
+        'com Ctrl + F5.</p>' +
+        '<p><strong>Se não resolver:</strong> abra o console (F12) e envie as mensagens ' +
+        'em vermelho.</p>' +
+        '</div></div>';
+    }, 8000);
+  </script>
+
+  <!-- Ponto de entrada da aplicação -->
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
