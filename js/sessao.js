@@ -75,6 +75,7 @@ export async function entrar(email, senha) {
 
 export async function cadastrar(nome, email, senha) {
   if (!CONFIGURADO) throw new Error('Sistema ainda não configurado: preencha js/config.js.');
+
   const { data, error } = await supabase.auth.signUp({
     email,
     password: senha,
@@ -82,14 +83,17 @@ export async function cadastrar(nome, email, senha) {
   });
   if (error) throw error;
 
-  // Se o projeto estiver com "Confirmar e-mail" desligado, o login é imediato.
+  // Com "Confirmar e-mail" ligado no Supabase, o cadastro NÃO devolve sessão.
+  // Isso não é erro: é um passo a mais. A tela avisa e espera a confirmação.
   if (!data.session) {
     const login = await supabase.auth.signInWithPassword({ email, password: senha });
     if (login.error) {
-      throw new Error('Conta criada! Confirme o e-mail enviado antes de entrar.');
+      return { precisaConfirmarEmail: true };
     }
   }
+
   await carregarPerfil();
+  return { precisaConfirmarEmail: false };
 }
 
 export async function sair() {

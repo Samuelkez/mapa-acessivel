@@ -3,7 +3,7 @@
  * O modo (entrar / criar) é trocado por dois botões no topo do cartão.
  */
 import { entrar, cadastrar, usuarioLogado } from '../sessao.js';
-import { aviso, mensagemErro, definirTitulo } from '../ui.js';
+import { aviso, mensagemErro, definirTitulo, escapar } from '../ui.js';
 
 export async function montar(container, { query }) {
   definirTitulo('Entrar');
@@ -89,6 +89,7 @@ export async function montar(container, { query }) {
   form.addEventListener('submit', async (evento) => {
     evento.preventDefault();
     erroForm.hidden = true;
+    erroForm.classList.remove('sucesso-campo');
 
     const email = form.email.value.trim();
     const senha = form.senha.value;
@@ -117,12 +118,31 @@ export async function montar(container, { query }) {
     botaoEnviar.textContent = 'Aguarde…';
 
     try {
-      if (modo === 'criar') await cadastrar(nome, email, senha);
-      else await entrar(email, senha);
+      if (modo === 'criar') {
+        const resultado = await cadastrar(nome, email, senha);
 
-      aviso(modo === 'criar' ? 'Conta criada! Bem-vindo(a).' : 'Bem-vindo(a) de volta!', 'sucesso');
+        if (resultado?.precisaConfirmarEmail) {
+          // Não é erro: o e-mail de confirmação foi enviado.
+          trocarModo('entrar');           // volta para o modo login (limpa a caixa)
+          erroForm.classList.add('sucesso-campo');
+          erroForm.innerHTML =
+            'Conta criada! Enviamos um link de confirmação para <strong>' +
+            escapar(email) + '</strong>. Abra o e-mail, confirme e depois clique em "Entrar".';
+          erroForm.hidden = false;
+          form.email.value = email;
+          aviso('Conta criada! Confirme o e-mail para entrar.', 'sucesso', 7000);
+          return;
+        }
+
+        aviso('Conta criada! Bem-vindo(a).', 'sucesso');
+      } else {
+        await entrar(email, senha);
+        aviso('Bem-vindo(a) de volta!', 'sucesso');
+      }
+
       location.hash = voltar.startsWith('#') ? voltar : '#/painel';
     } catch (erro) {
+      erroForm.classList.remove('sucesso-campo');
       erroForm.textContent = mensagemErro(erro);
       erroForm.hidden = false;
     } finally {
