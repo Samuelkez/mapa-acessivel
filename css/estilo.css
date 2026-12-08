@@ -408,6 +408,27 @@ input[aria-invalid="true"], textarea[aria-invalid="true"] { border-color: var(--
 .passos-rota li { border-left: 3px solid var(--azul-600); padding-left: .6rem; }
 .destaque-numero { font-size: 1.8rem; font-weight: 800; color: var(--azul-800); line-height: 1; }
 
+.rodape {
+  background: var(--superficie);
+  border-top: 1px solid var(--borda);
+  padding: 1.25rem clamp(1rem, 4vw, 2.5rem) 1.5rem;
+  font-size: .85rem;
+  line-height: 1.5;
+  color: var(--texto-suave);
+}
+.rodape p { margin: 0 0 .45rem; max-width: 78ch; }
+.rodape p:last-child { margin-bottom: 0; }
+.rodape strong { color: var(--texto); }
+.rodape a { color: var(--azul-700); }
+
+/* Em telas largas, alinha o rodapé com o mesmo eixo do conteúdo */
+@media (min-width: 1212px) {
+  .rodape {
+    padding-left: calc((100% - 1180px) / 2 + 1rem);
+    padding-right: calc((100% - 1180px) / 2 + 1rem);
+  }
+}
+
 /* 7. TEMA ESCURO ---------------------------------------------------------- */
 [data-tema="escuro"] {
   --texto: #E2E8F0;
